@@ -1196,11 +1196,17 @@
     }
 
     // ===== SERVICE BOOKING SHORTCUT (Links to WhatsApp until Paystack link is added) =====
+  // ===== SERVICE BOOKING -> DIRECT PAYSTACK CHECKOUT =====
     function bookService(packageName) {
-      const msg = encodeURIComponent(`Hello Coin Tech! I want to order: ${packageName}. Please send me the payment link and next steps.`);
-      window.open(`https://wa.me/254745453169?text=${msg}`, '_blank');
+      if (packageName.includes('$49')) {
+        window.open('https://paystack.shop/pay/svsxib7uwh', '_blank');
+      } else if (packageName.includes('$99')) {
+        window.open('https://paystack.shop/pay/9610pxtis9', '_blank');
+      } else {
+        const msg = encodeURIComponent(`Hello Coin Tech! I want to order: ${packageName}.`);
+        window.open(`https://wa.me/254745453169?text=${msg}`, '_blank');
+      }
     }
-
     // ===== HELP & FEEDBACK CHATBOX =====
     function toggleChatbox() {
       document.getElementById('helpChatbox').classList.toggle('open');
