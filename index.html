@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coin Tech — Global AI Search Visibility & SaaS Copy Lab</title>
+  <meta name="description" content="Coin Tech helps global SaaS startups get recommended by ChatGPT & Perplexity and convert more website visitors in 48 hours." />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Global Open Graph Tags -->
+  <meta property="og:title" content="Coin Tech — Global AI Search & SaaS Conversion Lab" />
+  <meta property="og:description" content="Get your SaaS recommended by AI search engines and convert more visitors in 48 hours." />
+  <meta property="og:type" content="website" />
+
+  <!-- Global Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Coin Tech",
+    "description": "Global AI search visibility (GEO), conversion copywriting, and schema optimization for SaaS startups.",
+    "email": "enockbogonko43@gmail.com",
+    "telephone": "+254745453169",
+    "areaServed": "Worldwide",
+    "priceRange": "$19 - $99"
+  }
+  </script>
+
+  <!-- Cute, High-Visibility Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-white: #ffffff;
+      --surface-soft: rgba(255, 255, 255, 0.9);
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --blue-main: #2563eb;
+      --blue-light: #38bdf8;
+      --blue-dark: #1d4ed8;
+      --blue-shadow: #1e40af;
+      --border-soft: rgba(37, 99, 235, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-dark);
+      background-color: #ffffff;
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    /* ===== RELEVANT BLURRED BACKGROUND ARTWORK LAYER ===== */
+    .blurred-bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-color: #f8fbff;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.34), transparent 38%),
+        radial-gradient(circle at 86% 22%, rgba(37, 99, 235, 0.25), transparent 40%),
+        radial-gradient(circle at 75% 78%, rgba(14, 165, 233, 0.28), transparent 42%),
+        radial-gradient(circle at 18% 82%, rgba(96, 165, 250, 0.26), transparent 36%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800' viewBox='0 0 1200 800'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23dbeafe'/%3E%3Cstop offset='100%25' stop-color='%23e0f2fe'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='800' fill='url(%23g1)'/%3E%3Crect x='90' y='90' width='340' height='210' rx='28' fill='%232563eb' opacity='0.22'/%3E%3Crect x='740' y='130' width='360' height='240' rx='32' fill='%230ea5e9' opacity='0.24'/%3E%3Ccircle cx='310' cy='580' r='160' fill='%233b82f6' opacity='0.2'/%3E%3Crect x='660' y='490' width='420' height='220' rx='30' fill='%2360a5fa' opacity='0.22'/%3E%3Cpath d='M120 420 Q 380 280 620 430 T 1100 390' stroke='%232563eb' stroke-width='26' fill='none' opacity='0.16' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      filter: blur(26px);
+      transform: scale(1.08);
+      pointer-events: none;
+    }
+
+    .white-veil {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(10px);
+      pointer-events: none;
+    }
+
+    /* ===== 3D GLIDE BLUISH BUTTONS ===== */
+    .btn-3d {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #ffffff;
+      background: linear-gradient(135deg, #38bdf8 0%, #2563eb 55%, #1d4ed8 100%);
+      border: none;
+      border-radius: 16px;
+      padding: 13px 26px;
+      cursor: pointer;
+      text-decoration: none;
+      overflow: hidden;
+      box-shadow:
+        0 6px 0 var(--blue-shadow),
+        0 12px 24px rgba(37, 99, 235, 0.28);
+      transform: translateY(0);
+      transition:
+        transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.22s ease,
+        filter 0.22s ease;
+    }
+
+    /* Shimmer glide sweep */
+    .btn-3d::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(
+        110deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.45) 50%,
+        transparent 100%
+      );
+      transition: left 0.55s ease;
+    }
+
+    .btn-3d:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow:
+        0 10px 0 var(--blue-shadow),
+        0 18px 30px rgba(37, 99, 235, 0.36);
+      filter: brightness(1.05);
+    }
+
+    .btn-3d:hover::before {
+      left: 145%;
+    }
+
+    .btn-3d:active {
+      transform: translateY(3px) scale(0.99);
+      box-shadow:
+        0 2px 0 var(--blue-shadow),
+        0 6px 12px rgba(37, 99, 235, 0.22);
+    }
+
+    .btn-3d-soft {
+      background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
+      color: var(--blue-dark);
+      box-shadow:
+        0 5px 0 #93c5fd,
+        0 10px 20px rgba(37, 99, 235, 0.14);
+    }
+
+    .btn-3d-soft:hover {
+      box-shadow:
+        0 8px 0 #93c5fd,
+        0 16px 26px rgba(37, 99, 235, 0.22);
+    }
+
+    .btn-3d-soft:active {
+      box-shadow: 0 2px 0 #93c5fd;
+    }
+
+    /* ===== LAYOUT & HEADER ===== */
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .logo-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 0 var(--blue-shadow);
+      font-size: 1.2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.96rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue-main);
+    }
+
+    .auth-nav-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-pill {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--blue-dark);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    /* ===== VERTICAL SECTIONS & WHITE CARDS ===== */
+    section {
+      padding: 54px 0;
+    }
+
+    .white-panel {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.06);
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--blue-main);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.2vw, 2.45rem);
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 700px;
+      margin-bottom: 26px;
+    }
+
+    /* ===== HERO ===== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      line-height: 1.18;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--blue-main);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .visual-card {
+      background: linear-gradient(160deg, #ffffff 0%, #eff6ff 100%);
+      border: 1.5px solid #dbeafe;
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 14px 32px rgba(37, 99, 235, 0.1);
+    }
+
+    /* ===== VERTICALLY STACKED CARDS (Functions, Services, Policies) ===== */
+    .vertical-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .stack-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 24px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .stack-card:hover {
+      transform: translateY(-3px);
+      border-color: #93c5fd;
+    }
+
+    .stack-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .icon-box {
+      min-width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      display: grid;
+      place-items: center;
+      font-size: 1.55rem;
+      color: var(--blue-main);
+    }
+
+    .price-pill {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--blue-dark);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+
+    .stack-card h3 {
+      font-size: 1.28rem;
+      margin-bottom: 6px;
+    }
+
+    .stack-card p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .stack-right {
+      flex-shrink: 0;
+    }
+
+    /* ===== POLICY & ABOUT VERTICAL BLOCKS ===== */
+    .policy-item {
+      background: #ffffff;
+      border-left: 5px solid var(--blue-main);
+      border-top: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px 24px;
+    }
+
+    .policy-item h3 {
+      margin-bottom: 6px;
+      color: var(--blue-dark);
+    }
+
+    .about-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .about-banner {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 26px;
+      align-items: center;
+      background: #f8fbff;
+      border: 1.5px solid #dbeafe;
+      border-radius: 22px;
+      padding: 24px;
+    }
+
+    /* ===== CONTACTS ===== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .contact-card {
+      background: #ffffff;
+      border: 1.5px solid #dbeafe;
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .contact-card h3 {
+      margin-bottom: 6px;
+      font-size: 1.15rem;
+    }
+
+    .contact-card p {
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      word-break: break-word;
+    }
+
+    /* ===== MODALS (SIGN UP / LOG IN) ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 470px;
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 28px;
+      border: 2px solid #dbeafe;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #eff6ff;
+      color: var(--blue-dark);
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tab-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #f1f5f9;
+      padding: 6px;
+      border-radius: 16px;
+      margin: 14px 0 20px;
+    }
+
+    .tab-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      padding: 10px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--blue-main);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.14);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+      color: var(--text-dark);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.98rem;
+      color: var(--text-dark);
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue-main);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .form-msg {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .form-msg.success {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    /* ===== FLOATING HELP & FEEDBACK CHATBOX ===== */
+    .help-fab {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 90;
+      border-radius: 999px;
+      padding: 14px 22px;
+    }
+
+    .chatbox-popup {
+      position: fixed;
+      bottom: 88px;
+      right: 22px;
+      width: 340px;
+      max-width: calc(100vw - 32px);
+      background: #ffffff;
+      border: 2px solid #bfdbfe;
+      border-radius: 24px;
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.2);
+      z-index: 95;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chatbox-popup.open {
+      display: flex;
+    }
+
+    .chatbox-head {
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: #ffffff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chatbox-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .chat-bubble {
+      background: #eff6ff;
+      color: var(--text-dark);
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .chat-bubble.user {
+      background: #2563eb;
+      color: #ffffff;
+      align-self: flex-end;
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      border: 1px solid #93c5fd;
+      background: #f0f9ff;
+      color: var(--blue-dark);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--blue-main);
+      color: #ffffff;
+      border-color: var(--blue-main);
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px 90px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 780px) {
+      .hero-grid,
+      .about-banner {
+        grid-template-columns: 1fr;
+      }
+
+      .stack-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .white-panel {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Blurred Relevant Background Layer -->
+  <div class="blurred-bg-layer" aria-hidden="true"></div>
+  <div class="white-veil" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-bar">
+      <a href="#top" class="logo brand-font">
+        <span class="logo-badge">CT</span>
+        <span>Coin Tech</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#functions">Our Functions</a>
+        <a href="#services">Services</a>
+        <a href="#policies">Policies</a>
+        <a href="#about">About</a>
+        <a href="#contacts">Contacts</a>
+      </nav>
+
+      <div class="auth-nav-area">
+        <div id="userPill" class="user-pill">
+          <span id="userBadgeText">Hi!</span>
+          <button onclick="logoutUser()" style="border:none;background:none;color:#2563eb;font-weight:800;cursor:pointer;">Log out</button>
+        </div>
+        <button id="openAuthBtn" class="btn-3d" style="padding:10px 18px;font-size:0.94rem;" onclick="openAuthModal('signup')">
+          Sign Up / Log In
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="white-panel hero-grid">
+        <div>
+          <span class="section-tag">Global SaaS Visibility Lab</span>
+          <h1>Make Your SaaS Recommended by <span>AI Search</span> & Loved by Buyers</h1>
+          <p>
+            Welcome to <strong>Coin Tech</strong>. We help SaaS startups and indie makers worldwide show up inside
+            ChatGPT, Perplexity, and Google AI Overviews—while turning homepage visitors into paying customers in 48 hours.
+          </p>
+          <div class="hero-actions">
+            <a href="#services" class="btn-3d">Explore Services</a>
+            <button class="btn-3d btn-3d-soft" onclick="openAuthModal('signup')">Create Free Account</button>
+          </div>
+        </div>
+
+        <!-- Relevant Vector Tech Illustration -->
+        <div class="visual-card">
+          <svg viewBox="0 0 420 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Coin Tech AI Search Dashboard Illustration">
+            <rect x="10" y="10" width="400" height="300" rx="22" fill="#ffffff" stroke="#bfdbfe" stroke-width="2" />
+            <rect x="28" y="28" width="364" height="44" rx="12" fill="#eff6ff" />
+            <circle cx="52" cy="50" r="8" fill="#38bdf8" />
+            <circle cx="76" cy="50" r="8" fill="#2563eb" />
+            <rect x="102" y="42" width="160" height="16" rx="8" fill="#bfdbfe" />
+
+            <!-- Score Card -->
+            <rect x="28" y="90" width="170" height="110" rx="16" fill="#2563eb" />
+            <text x="46" y="122" fill="#dbeafe" font-family="Nunito, sans-serif" font-size="13" font-weight="700">AI VISIBILITY SCORE</text>
+            <text x="46" y="168" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="40" font-weight="700">96/100</text>
+            <text x="46" y="188" fill="#bae6fd" font-family="Nunito, sans-serif" font-size="12" font-weight="700">ChatGPT &amp; Perplexity Ready</text>
+
+            <!-- Bar Analytics -->
+            <rect x="212" y="90" width="180" height="110" rx="16" fill="#f8fafc" stroke="#dbeafe" stroke-width="1.5" />
+            <rect x="232" y="148" width="24" height="36" rx="6" fill="#93c5fd" />
+            <rect x="268" y="128" width="24" height="56" rx="6" fill="#38bdf8" />
+            <rect x="304" y="114" width="24" height="70" rx="6" fill="#2563eb" />
+            <rect x="340" y="104" width="24" height="80" rx="6" fill="#1d4ed8" />
+
+            <!-- Bottom Status Pills -->
+            <rect x="28" y="218" width="364" height="70" rx="16" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.5" />
+            <circle cx="60" cy="253" r="16" fill="#2563eb" />
+            <path d="M53 253 l5 5 l10 -10" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="90" y="248" fill="#0f172a" font-family="Fredoka, sans-serif" font-size="15" font-weight="600">JSON-LD Schema + Hero Rewrite Delivered</text>
+            <text x="90" y="268" fill="#475569" font-family="Nunito, sans-serif" font-size="12.5" font-weight="700">Global SaaS Ready • 48-Hour Turnaround</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR FUNCTIONS AS A WEBSITE -->
+    <section id="functions">
+      <div class="white-panel">
+        <span class="section-tag">How We Work</span>
+        <h2 class="section-title">Our Functions as a Website</h2>
+        <p class="section-subtitle">
+          Coin Tech operates as an international digital studio and upcoming self-serve AI toolset. Here are the core functions our website performs for startups across the globe:
+        </p>
+
+        <div class="vertical-stack">
+          <div class="stack-card">
+            <div class="stack-left">
+              <div class="icon-box">🔍</div>
+              <div>
+                <h3>1. AI Search Citation Auditing</h3>
+                <p>We test how ChatGPT, Perplexity, and Claude rank your startup against competitors and pinpoint exact content and technical gaps keeping you invisible.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-card">
+            <div class="stack-left">
+              <div class="icon-box">✍️</div>
+              <div>
+                <h3>2. High-Converting SaaS Copywriting</h3>
+                <p>We rewrite confusing homepage headlines into sharp, human-first hooks plus 60-word answer blocks and buyer FAQs that AI engines love to quote.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-card">
+            <div class="stack-left">
+              <div class="icon-box">🧩</div>
+              <div>
+                <h3>3. Plug-and-Play Schema &amp; AI File Delivery</h3>
+                <p>We generate clean, ready-to-paste <code>SoftwareApplication</code> and <code>FAQPage</code> JSON-LD markup plus <code>llms.txt</code> files—no coding headache for you.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-card">
+            <div class="stack-left">
+              <div class="icon-box">🌍</div>
+              <div>
+                <h3>4. Global Client Portal &amp; Automated Grader Access</h3>
+                <p>Founders from any country can create an account, request custom 48-hour rescues, submit feedback instantly, and join early access for our automated URL grader.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERTICALLY ARRANGED SERVICES -->
+    <section id="services">
+      <div class="white-panel">
+        <span class="section-tag">Packages</span>
+        <h2 class="section-title">Our Services (Vertically Arranged)</h2>
+        <p class="section-subtitle">
+          Clear, fixed USD pricing with zero surprise fees. Pick the package that matches your startup stage.
+        </p>
+
+        <div class="vertical-stack">
+          <div class="stack-card">
+            <div class="stack-left">
+              <div class="icon-box">🚀</div>
+              <div>
+                <span class="price-pill">$49 One-Time</span>
+                <h3>Launch Copy &amp; AI-Intent Pack</h3>
+                <p>Ideal for newly launched indie tools and Product Hunt makers. Includes 3 sharp Hero headline rewrites, 5 buyer-intent Q&amp;As, and a JSON-LD schema check.</p>
+              </div>
+            </div>
+            <div class="stack-right">
+              <button class="btn-3d" onclick="bookService('Launch Copy & AI-Intent Pack ($49)')">Order $49 Pack</button>
+            </div>
+          </div>
+
+          <div class="stack-card" style="border-color:#93c5fd;background:#f8fbff;">
+            <div class="stack-left">
+              <div class="icon-box">⚡</div>
+              <div>
+                <span class="price-pill">$99 One-Time • Most Popular</span>
+                <h3>48-Hour Full SaaS AI-Visibility &amp; Copy Rescue</h3>
+                <p>Our flagship package for subscription SaaS startups. Includes live ChatGPT/Perplexity citation screenshots, full homepage hero &amp; 60-word summary rewrite, 5 buyer FAQs, and ready-to-paste JSON-LD + <code>llms.txt</code>.</p>
+              </div>
+            </div>
+            <div class="stack-right">
+              <button class="btn-3d" onclick="bookService('48-Hour Full SaaS Rescue ($99)')">Book $99 Rescue</button>
+            </div>
+          </div>
+
+          <div class="stack-card">
+            <div class="stack-left">
+              <div class="icon-box">🤖</div>
+              <div>
+                <span class="price-pill">$19 / Month • Early Access</span>
+                <h3>Coin Tech Automated GEO Grader (SaaS)</h3>
+                <p>Paste any URL to get an instant 0–100 AI-Readiness score, automatic hero copy suggestions, and 1-click JSON-LD generation. Join the founder waitlist today.</p>
+              </div>
+            </div>
+            <div class="stack-right">
+              <button class="btn-3d btn-3d-soft" onclick="openAuthModal('signup')">Join Waitlist</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERTICALLY ARRANGED POLICIES -->
+    <section id="policies">
+      <div class="white-panel">
+        <span class="section-tag">Trust &amp; Transparency</span>
+        <h2 class="section-title">Website Policies</h2>
+        <p class="section-subtitle">
+          Simple, fair policies designed for global clients and international payment compliance.
+        </p>
+
+        <div class="vertical-stack">
+          <div class="policy-item">
+            <h3>1. Privacy Policy</h3>
+            <p>Coin Tech collects only the information you voluntarily provide during sign-up or service requests (name, username, email, phone number, and country). We never sell, rent, or trade client data to third parties. Submitted website URLs are used strictly to prepare your audit.</p>
+          </div>
+
+          <div class="policy-item">
+            <h3>2. 48-Hour Delivery &amp; Revision Policy</h3>
+            <p>All fixed-price copy and AI-visibility packs are delivered within 48 hours of payment and URL confirmation. Every order includes <strong>one free round of copy revisions</strong> within 7 days so the tone fits your brand 100%.</p>
+          </div>
+
+          <div class="policy-item">
+            <h3>3. Fair Refund &amp; Global Payment Policy</h3>
+            <p>All prices are listed in USD and processed securely via international card/mobile-friendly checkout links. If we have not yet started your audit or cannot meet our 48-hour delivery promise, you are entitled to a full refund.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERTICALLY ARRANGED ABOUT -->
+    <section id="about">
+      <div class="white-panel about-layout">
+        <div>
+          <span class="section-tag">Who We Are</span>
+          <h2 class="section-title">About Coin Tech</h2>
+        </div>
+
+        <div class="about-banner">
+          <div>
+            <!-- Relevant About Illustration -->
+            <svg viewBox="0 0 320 220" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Global SaaS Network">
+              <rect x="8" y="8" width="304" height="204" rx="20" fill="#ffffff" stroke="#bfdbfe" stroke-width="2" />
+              <circle cx="160" cy="110" r="68" fill="#eff6ff" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6 5" />
+              <circle cx="160" cy="110" r="38" fill="#2563eb" />
+              <text x="160" y="116" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="16" font-weight="700">GLOBAL</text>
+              <circle cx="72" cy="64" r="16" fill="#38bdf8" />
+              <circle cx="248" cy="64" r="16" fill="#60a5fa" />
+              <circle cx="72" cy="158" r="16" fill="#2563eb" />
+              <circle cx="248" cy="158" r="16" fill="#0ea5e9" />
+            </svg>
+          </div>
+          <div>
+            <h3 style="font-size:1.4rem;margin-bottom:10px;">Built to Turn Clarity Into Global Revenue</h3>
+            <p style="color:var(--text-muted);margin-bottom:12px;">
+              <strong>Coin Tech</strong> was founded with one mission: great software shouldn't stay hidden just because its homepage is unclear or unreadable by AI search engines.
+            </p>
+            <p style="color:var(--text-muted);">
+              Operating globally from Kenya, we bridge human persuasion and modern AI Search Optimization (GEO) so indie makers and SaaS teams everywhere can compete fairly against giant incumbents.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTS SECTION -->
+    <section id="contacts">
+      <div class="white-panel">
+        <span class="section-tag">Reach Us Directly</span>
+        <h2 class="section-title">Contacts &amp; Direct Support</h2>
+        <p class="section-subtitle">
+          Have a startup URL you want audited or need help placing an order? Reach us directly anytime.
+        </p>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>📧 Official Email</h3>
+            <p>enockbogonko43@gmail.com</p>
+            <a class="btn-3d" href="mailto:enockbogonko43@gmail.com?subject=Coin%20Tech%20SaaS%20Inquiry">
+              Send Email
+            </a>
+          </div>
+
+          <div class="contact-card">
+            <h3>💬 WhatsApp &amp; Payment Line</h3>
+            <p>+254 745 453 169</p>
+            <a class="btn-3d" target="_blank" rel="noopener" href="https://wa.me/254745453169?text=Hello%20Coin%20Tech!%20I%20would%20like%20to%20inquire%20about%20your%20SaaS%20services.">
+              Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Coin Tech • Global AI Search Visibility &amp; SaaS Copy Lab</p>
+  </footer>
+
+  <!-- ===== SIGN UP / LOG IN MODAL ===== -->
+  <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeAuthModal()" aria-label="Close">×</button>
+      <h2 id="authTitle" style="font-size:1.6rem;">Welcome to Coin Tech</h2>
+      <p style="color:var(--text-muted);font-size:0.95rem;">Join founders worldwide using Coin Tech.</p>
+
+      <div class="tab-row">
+        <button id="tabSignup" class="tab-btn active" onclick="switchAuthTab('signup')">Sign Up</button>
+        <button id="tabLogin" class="tab-btn" onclick="switchAuthTab('login')">Log In</button>
+      </div>
+
+      <!-- SIGN UP FORM -->
+      <form id="signupForm" onsubmit="handleSignup(event)">
+        <div class="form-group">
+          <label for="suEmail">Email Address</label>
+          <input id="suEmail" type="email" placeholder="founder@yourstartup.com" required />
+        </div>
+        <div class="form-group">
+          <label for="suUsername">Username</label>
+          <input id="suUsername" type="text" placeholder="e.g. enock_tech" required />
+        </div>
+        <div class="form-group">
+          <label for="suPhone">Phone Number (with country code)</label>
+          <input id="suPhone" type="tel" placeholder="+254 745 453 169" required />
+        </div>
+        <div class="form-group">
+          <label for="suCountry">Country</label>
+          <select id="suCountry" required>
+            <option value="">-- Select your country --</option>
+            <option value="Kenya">Kenya</option>
+            <option value="United States">United States</option>
+            <option value="United Kingdom">United Kingdom</option>
+            <option value="Canada">Canada</option>
+            <option value="Germany">Germany</option>
+            <option value="France">France</option>
+            <option value="Netherlands">Netherlands</option>
+            <option value="India">India</option>
+            <option value="Nigeria">Nigeria</option>
+            <option value="South Africa">South Africa</option>
+            <option value="Ghana">Ghana</option>
+            <option value="Australia">Australia</option>
+            <option value="Singapore">Singapore</option>
+            <option value="United Arab Emirates">United Arab Emirates</option>
+            <option value="Brazil">Brazil</option>
+            <option value="Other Global Country">Other Country</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="suPassword">Create Password</label>
+          <input id="suPassword" type="password" placeholder="Minimum 6 characters" minlength="6" required />
+        </div>
+
+        <button type="submit" class="btn-3d" style="width:100%;">Create My Account</button>
+      </form>
+
+      <!-- LOG IN FORM -->
+      <form id="loginForm" style="display:none;" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="liUser">Email or Username</label>
+          <input id="liUser" type="text" placeholder="Enter your email or username" required />
+        </div>
+        <div class="form-group">
+          <label for="liPass">Password</label>
+          <input id="liPass" type="password" placeholder="Your password" required />
+        </div>
+        <button type="submit" class="btn-3d" style="width:100%;">Log In</button>
+      </form>
+
+      <div id="authMsg" class="form-msg"></div>
+    </div>
+  </div>
+
+  <!-- ===== FLOATING HELP & FEEDBACK BUTTON + CHATBOX ===== -->
+  <button class="btn-3d help-fab" onclick="toggleChatbox()">
+    💬 Help &amp; Feedback
+  </button>
+
+  <div id="helpChatbox" class="chatbox-popup" role="dialog" aria-label="Coin Tech Help and Feedback Chat">
+    <div class="chatbox-head">
+      <div>
+        <strong class="brand-font" style="font-size:1.08rem;">Coin Tech Help Desk</strong>
+        <div style="font-size:0.78rem;opacity:0.9;">Send feedback, reviews, or questions</div>
+      </div>
+      <button onclick="toggleChatbox()" style="border:none;background:rgba(255,255,255,0.22);color:#fff;width:28px;height:28px;border-radius:50%;font-weight:800;cursor:pointer;">×</button>
+    </div>
+
+    <div id="chatMessages" class="chatbox-body">
+      <div class="chat-bubble">
+        Hi there! 👋 Want to share a review, report feedback, or ask about a SaaS audit? Pick a topic below and send us a note!
+      </div>
+
+      <div class="chip-row">
+        <button type="button" class="chip-btn active" onclick="selectChatTopic(this, 'Feedback')">💡 Feedback</button>
+        <button type="button" class="chip-btn" onclick="selectChatTopic(this, 'Review')">⭐ Review</button>
+        <button type="button" class="chip-btn" onclick="selectChatTopic(this, 'Question')">❓ Question</button>
+      </div>
+
+      <form onsubmit="sendChatMessage(event)" style="display:flex;flex-direction:column;gap:8px;">
+        <input id="chatSender" type="text" placeholder="Your name or email (optional)" style="padding:9px 12px;border-radius:10px;border:1.5px solid #cbd5e1;font-family:inherit;font-size:0.9rem;" />
+        <textarea id="chatText" rows="3" placeholder="Type your feedback or review here..." required style="padding:9px 12px;border-radius:10px;border:1.5px solid #cbd5e1;font-family:inherit;font-size:0.9rem;resize:none;"></textarea>
+        <button type="submit" class="btn-3d" style="padding:10px 14px;font-size:0.92rem;">Send to Coin Tech</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ===== AUTH MODAL & LOCAL SESSION LOGIC =====
+    const authModal = document.getElementById('authModal');
+    const signupForm = document.getElementById('signupForm');
+    const loginForm = document.getElementById('loginForm');
+    const authMsg = document.getElementById('authMsg');
+    let activeChatTopic = 'Feedback';
+
+    function openAuthModal(tab) {
+      authModal.classList.add('open');
+      switchAuthTab(tab || 'signup');
+    }
+
+    function closeAuthModal() {
+      authModal.classList.remove('open');
+      authMsg.style.display = 'none';
+    }
+
+    function switchAuthTab(tab) {
+      authMsg.style.display = 'none';
+      if (tab === 'signup') {
+        signupForm.style.display = 'block';
+        loginForm.style.display = 'none';
+        document.getElementById('tabSignup').classList.add('active');
+        document.getElementById('tabLogin').classList.remove('active');
+      } else {
+        signupForm.style.display = 'none';
+        loginForm.style.display = 'block';
+        document.getElementById('tabSignup').classList.remove('active');
+        document.getElementById('tabLogin').classList.add('active');
+      }
+    }
+
+    function handleSignup(e) {
+      e.preventDefault();
+      const user = {
+        email: document.getElementById('suEmail').value.trim(),
+        username: document.getElementById('suUsername').value.trim(),
+        phone: document.getElementById('suPhone').value.trim(),
+        country: document.getElementById('suCountry').value,
+        password: document.getElementById('suPassword').value
+      };
+      localStorage.setItem('cointech_user', JSON.stringify(user));
+      localStorage.setItem('cointech_logged_in', 'true');
+      showAuthSuccess(`Welcome @${user.username} (${user.country})! Your Coin Tech account is active.`);
+      updateAuthUI();
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const saved = JSON.parse(localStorage.getItem('cointech_user') || 'null');
+      const inputUser = document.getElementById('liUser').value.trim();
+      const inputPass = document.getElementById('liPass').value;
+
+      if (saved && (saved.email === inputUser || saved.username === inputUser) && saved.password === inputPass) {
+        localStorage.setItem('cointech_logged_in', 'true');
+        showAuthSuccess(`Welcome back, @${saved.username}!`);
+        updateAuthUI();
+      } else {
+        authMsg.className = 'form-msg';
+        authMsg.style.display = 'block';
+        authMsg.style.background = '#fee2e2';
+        authMsg.style.color = '#991b1b';
+        authMsg.textContent = 'Account not found on this device. Please Sign Up first!';
+      }
+    }
+
+    function showAuthSuccess(msg) {
+      authMsg.className = 'form-msg success';
+      authMsg.style.display = 'block';
+      authMsg.textContent = msg;
+      setTimeout(closeAuthModal, 1500);
+    }
+
+    function updateAuthUI() {
+      const isLoggedIn = localStorage.getItem('cointech_logged_in') === 'true';
+      const user = JSON.parse(localStorage.getItem('cointech_user') || 'null');
+      const pill = document.getElementById('userPill');
+      const btn = document.getElementById('openAuthBtn');
+
+      if (isLoggedIn && user) {
+        pill.style.display = 'inline-flex';
+        document.getElementById('userBadgeText').textContent = `@${user.username} • ${user.country}`;
+        btn.style.display = 'none';
+      } else {
+        pill.style.display = 'none';
+        btn.style.display = 'inline-flex';
+      }
+    }
+
+    function logoutUser() {
+      localStorage.setItem('cointech_logged_in', 'false');
+      updateAuthUI();
+    }
+
+    // ===== SERVICE BOOKING SHORTCUT (Links to WhatsApp until Paystack link is added) =====
+    function bookService(packageName) {
+      const msg = encodeURIComponent(`Hello Coin Tech! I want to order: ${packageName}. Please send me the payment link and next steps.`);
+      window.open(`https://wa.me/254745453169?text=${msg}`, '_blank');
+    }
+
+    // ===== HELP & FEEDBACK CHATBOX =====
+    function toggleChatbox() {
+      document.getElementById('helpChatbox').classList.toggle('open');
+    }
+
+    function selectChatTopic(btn, topic) {
+      activeChatTopic = topic;
+      document.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function sendChatMessage(e) {
+      e.preventDefault();
+      const sender = document.getElementById('chatSender').value.trim() || 'Website Visitor';
+      const text = document.getElementById('chatText').value.trim();
+      if (!text) return;
+
+      const container = document.getElementById('chatMessages');
+      const userBubble = document.createElement('div');
+      userBubble.className = 'chat-bubble user';
+      userBubble.textContent = `[${activeChatTopic}] ${text}`;
+      container.insertBefore(userBubble, container.lastElementChild);
+
+      const replyBubble = document.createElement('div');
+      replyBubble.className = 'chat-bubble';
+      const waText = encodeURIComponent(`Coin Tech ${activeChatTopic} from ${sender}: ${text}`);
+      replyBubble.innerHTML = `Thanks! Saved your ${activeChatTopic.toLowerCase()}. <a href="https://wa.me/254745453169?text=${waText}" target="_blank" style="color:#2563eb;font-weight:800;">Click here to send directly to WhatsApp →</a>`;
+      container.insertBefore(replyBubble, container.lastElementChild);
+
+      document.getElementById('chatText').value = '';
+      container.scrollTop = container.scrollHeight;
+    }
+
+    updateAuthUI();
+  </script>
+</body>
+</html>
