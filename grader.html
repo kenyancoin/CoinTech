@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Coin Tech GEO Grader — Free AI Search &amp; Schema Generator</title>
-  <meta name="description" content="Grade your SaaS homepage for AI search visibility (ChatGPT & Perplexity) and instantly generate JSON-LD schema and llms.txt." />
+  <title>Coin Tech GEO Grader v2.0 — Live AI Search &amp; Schema Scanner</title>
+  <meta name="description" content="Auto-scan any SaaS website for ChatGPT & Perplexity visibility, JSON-LD schema, llms.txt, and conversion copy." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,7 +35,6 @@
       font-family: 'Fredoka', 'Nunito', sans-serif;
     }
 
-    /* Blurred background matching main Coin Tech site */
     .blurred-bg {
       position: fixed;
       inset: 0;
@@ -54,7 +53,7 @@
       position: fixed;
       inset: 0;
       z-index: -1;
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.75);
       pointer-events: none;
     }
 
@@ -67,12 +66,12 @@
       gap: 8px;
       font-family: 'Fredoka', sans-serif;
       font-weight: 600;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: #ffffff;
       background: linear-gradient(135deg, #38bdf8 0%, #2563eb 55%, #1d4ed8 100%);
       border: none;
       border-radius: 15px;
-      padding: 12px 22px;
+      padding: 12px 20px;
       cursor: pointer;
       text-decoration: none;
       overflow: hidden;
@@ -112,13 +111,13 @@
     .btn-3d-soft:active { box-shadow: 0 2px 0 #93c5fd; }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
     header {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(37, 99, 235, 0.14);
       position: sticky;
@@ -141,7 +140,7 @@
       gap: 10px;
       text-decoration: none;
       color: var(--text-dark);
-      font-size: 1.4rem;
+      font-size: 1.38rem;
       font-weight: 700;
     }
 
@@ -161,8 +160,8 @@
       background: rgba(255, 255, 255, 0.96);
       border: 1.5px solid rgba(37, 99, 235, 0.15);
       border-radius: 26px;
-      padding: 30px;
-      margin: 28px 0;
+      padding: 28px;
+      margin: 24px 0;
       box-shadow: 0 18px 42px rgba(15, 23, 42, 0.06);
     }
 
@@ -178,25 +177,122 @@
       margin-bottom: 10px;
     }
 
+    .pro-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f0f9ff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .pro-input-wrap {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .pro-input-wrap input {
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1.5px solid #93c5fd;
+      font-family: inherit;
+      font-size: 0.92rem;
+      min-width: 210px;
+    }
+
+    .pro-active-pill {
+      display: none;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+
+    .scan-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fbff 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+
+    .scan-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .scan-row input {
+      flex: 1;
+      min-width: 220px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1.5px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .scan-status {
+      margin-top: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .crawl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .crawl-stat {
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 11px 13px;
+    }
+
+    .crawl-stat small {
+      display: block;
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+    }
+
+    .crawl-stat strong {
+      font-size: 0.98rem;
+      color: var(--text-dark);
+      word-break: break-word;
+    }
+
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 16px;
     }
 
-    .form-group {
-      margin-bottom: 15px;
-    }
+    .form-group { margin-bottom: 14px; }
 
     .form-group label {
       display: block;
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       margin-bottom: 5px;
     }
 
     .form-group input,
-    .form-group select,
     .form-group textarea {
       width: 100%;
       padding: 11px 14px;
@@ -208,7 +304,6 @@
     }
 
     .form-group input:focus,
-    .form-group select:focus,
     .form-group textarea:focus {
       border-color: var(--blue-main);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
@@ -218,11 +313,11 @@
       background: #f8fbff;
       border: 1.5px solid #dbeafe;
       border-radius: 16px;
-      padding: 16px;
+      padding: 15px;
       margin-bottom: 18px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .check-row {
@@ -230,7 +325,7 @@
       align-items: center;
       gap: 10px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       cursor: pointer;
     }
 
@@ -240,26 +335,23 @@
       accent-color: var(--blue-main);
     }
 
-    /* RESULTS SECTION */
-    #resultsArea {
-      display: none;
-    }
+    #resultsArea { display: none; }
 
     .score-banner {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
       background: linear-gradient(135deg, #eff6ff 0%, #f8fbff 100%);
       border: 2px solid #bfdbfe;
       border-radius: 22px;
-      padding: 24px;
-      margin-bottom: 24px;
+      padding: 22px;
+      margin-bottom: 22px;
       flex-wrap: wrap;
     }
 
     .score-circle {
-      width: 110px;
-      height: 110px;
+      width: 108px;
+      height: 108px;
       border-radius: 50%;
       background: linear-gradient(135deg, #38bdf8, #2563eb);
       color: #ffffff;
@@ -273,22 +365,22 @@
 
     .score-num {
       font-family: 'Fredoka', sans-serif;
-      font-size: 2.3rem;
+      font-size: 2.25rem;
       line-height: 1;
     }
 
     .finding-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 24px;
+      gap: 9px;
+      margin-bottom: 22px;
     }
 
     .finding-item {
-      padding: 13px 16px;
+      padding: 12px 15px;
       border-radius: 14px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
     .finding-bad { background: #fef2f2; color: #991b1b; border-left: 5px solid #ef4444; }
@@ -307,7 +399,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 12px;
       flex-wrap: wrap;
     }
@@ -315,10 +407,10 @@
     pre {
       background: #0f172a;
       color: #e2e8f0;
-      padding: 16px;
+      padding: 15px;
       border-radius: 14px;
       overflow-x: auto;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       line-height: 1.5;
     }
 
@@ -326,9 +418,16 @@
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-radius: 12px;
-      padding: 12px 15px;
-      margin-bottom: 10px;
+      padding: 11px 14px;
+      margin-bottom: 9px;
       font-weight: 700;
+    }
+
+    .locked-blur {
+      filter: blur(5px);
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.65;
     }
 
     .pro-upsell {
@@ -341,7 +440,14 @@
 
     @media (max-width: 720px) {
       .grid-2 { grid-template-columns: 1fr; }
-      .panel { padding: 22px 16px; }
+      .panel { padding: 20px 16px; }
+    }
+
+    @media print {
+      header, .no-print, #inputPanel, .pro-upsell { display: none !important; }
+      body { background: #ffffff; }
+      .panel { box-shadow: none; border: 1px solid #cbd5e1; }
+      #resultsArea { display: block !important; }
     }
   </style>
 </head>
@@ -356,25 +462,57 @@
         <span class="logo-badge">CT</span>
         <span>Coin Tech <span style="color:#2563eb;">GEO Grader</span></span>
       </a>
-      <a href="index.html" class="btn-3d btn-3d-soft" style="padding:9px 16px;font-size:0.9rem;">← Back to Home</a>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="https://buy.polar.sh/polar_cl_yfayn0XPCwgZ7ijsoF0cuStd9SihuPvBW3vN00XOejJ" target="_blank" rel="noopener" class="btn-3d" style="padding:9px 16px;font-size:0.88rem;">
+          Go Pro ($19/mo)
+        </a>
+        <a href="index.html" class="btn-3d btn-3d-soft" style="padding:9px 16px;font-size:0.88rem;">← Home</a>
+      </div>
     </div>
   </header>
 
   <main class="container">
 
-    <!-- INPUT PANEL -->
-    <section class="panel">
-      <span class="tag">Micro-SaaS Beta v1.0</span>
-      <h1 style="font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:8px;">Grade Your SaaS for ChatGPT, Perplexity &amp; Conversions</h1>
-      <p style="color:var(--text-muted);margin-bottom:22px;">
-        Enter your startup details below. Our tool scores your AI-Search readiness (0–100) and automatically builds your upgraded Hero copy, 60-word AI summary, <code>JSON-LD</code> schema, and <code>llms.txt</code> file.
+    <!-- INPUT & AUTO-SCANNER PANEL -->
+    <section id="inputPanel" class="panel">
+      <span class="tag">Micro-SaaS v2.0 • Live URL Auto-Scanner</span>
+      <h1 style="font-size:clamp(1.65rem,3vw,2.25rem);margin-bottom:8px;">Auto-Scan Any SaaS Website for AI Search &amp; Conversions</h1>
+      <p style="color:var(--text-muted);margin-bottom:18px;">
+        Paste any startup URL to scan its live HTML, <code>JSON-LD</code>, headings, and <code>llms.txt</code> automatically—then generate custom Hero copy, schemas, and buyer Q&amp;As.
       </p>
 
+      <!-- POLAR PRO LICENSE KEY UNLOCK BAR -->
+      <div class="pro-bar no-print">
+        <div>
+          <strong class="brand-font" style="font-size:1.02rem;">🔑 Have a Polar Pro Key?</strong>
+          <div style="font-size:0.85rem;color:var(--text-muted);">Unlock all 5 comparison Q&amp;As, Meta Pack &amp; PDF export.</div>
+        </div>
+        <div id="proInputWrap" class="pro-input-wrap">
+          <input id="licenseKeyInput" type="text" placeholder="Enter CTPRO-... license key" />
+          <button type="button" class="btn-3d" style="padding:9px 16px;font-size:0.88rem;" onclick="validatePolarKey()">Unlock Pro</button>
+        </div>
+        <div id="proActiveBadge" class="pro-active-pill">✅ Pro Plan Active</div>
+      </div>
+
+      <!-- 1-CLICK LIVE AUTO-SCAN BOX -->
+      <div class="scan-box">
+        <strong class="brand-font" style="font-size:1.05rem;">Step 1: Auto-Scan Live Website</strong>
+        <div class="scan-row">
+          <input id="autoUrlInput" type="url" placeholder="https://mira.pro or https://yourstartup.com" />
+          <button type="button" id="scanBtn" class="btn-3d" onclick="autoScanWebsite()">🔍 Auto-Scan Site</button>
+        </div>
+        <div id="scanStatus" class="scan-status"></div>
+        <div id="crawlGrid" class="crawl-grid" style="display:none;"></div>
+      </div>
+
+      <!-- DETAILS FORM (AUTO-FILLED BY SCAN OR MANUAL) -->
       <form id="graderForm" onsubmit="runGrader(event)">
+        <strong class="brand-font" style="display:block;font-size:1.05rem;margin-bottom:12px;">Step 2: Confirm Positioning Details &amp; Generate Fixes</strong>
+
         <div class="grid-2">
           <div class="form-group">
             <label for="sName">Startup Name</label>
-            <input id="sName" type="text" placeholder="e.g. Mira, Dockito, Zeniscan" required />
+            <input id="sName" type="text" placeholder="e.g. Mira, Propello, Dockito" required />
           </div>
           <div class="form-group">
             <label for="sUrl">Website URL</label>
@@ -385,7 +523,7 @@
         <div class="grid-2">
           <div class="form-group">
             <label for="sAudience">Who is it for? (Target Buyer)</label>
-            <input id="sAudience" type="text" placeholder="e.g. SaaS founders, remote devs, Shopify stores" required />
+            <input id="sAudience" type="text" placeholder="e.g. SaaS founders, remote devs, Shopify teams" required />
           </div>
           <div class="form-group">
             <label for="sPrice">Starting Price</label>
@@ -395,7 +533,7 @@
 
         <div class="grid-2">
           <div class="form-group">
-            <label for="sOutcome">Main Result / Benefit You Deliver</label>
+            <label for="sOutcome">Main Result / Benefit</label>
             <input id="sOutcome" type="text" placeholder="e.g. automate failed-payment emails from Stripe" required />
           </div>
           <div class="form-group">
@@ -405,28 +543,28 @@
         </div>
 
         <div class="form-group">
-          <label for="sHeadline">Your Current Homepage Hero Headline (H1)</label>
-          <input id="sHeadline" type="text" placeholder="Paste the exact big headline on your homepage right now" required />
+          <label for="sHeadline">Homepage Hero Headline (Auto-filled from H1 if scanned)</label>
+          <input id="sHeadline" type="text" placeholder="Paste or auto-scan the main H1 headline" required />
         </div>
 
         <div class="checks-box">
-          <strong style="font-size:0.95rem;">Quick Technical Check (check what your site already has):</strong>
+          <strong style="font-size:0.93rem;">Technical Signals (Auto-detected when you scan above):</strong>
           <label class="check-row">
             <input type="checkbox" id="hasSchema" />
-            My site already has <code>SoftwareApplication</code> JSON-LD schema
+            <code>SoftwareApplication</code> / structured JSON-LD schema detected
           </label>
           <label class="check-row">
             <input type="checkbox" id="hasFaq" />
-            My homepage has at least 5 clear Question &amp; Answer (FAQ) blocks
+            5+ buyer-intent Question &amp; Answer (FAQ) headings detected
           </label>
           <label class="check-row">
             <input type="checkbox" id="hasLlms" />
-            My site already has an <code>/llms.txt</code> file at the root domain
+            <code>/llms.txt</code> file detected at root domain
           </label>
         </div>
 
-        <button type="submit" class="btn-3d" style="width:100%;font-size:1.08rem;padding:15px;">
-          ⚡ Run AI-Visibility Grade &amp; Generate Fixes
+        <button type="submit" class="btn-3d" style="width:100%;font-size:1.06rem;padding:15px;">
+          ⚡ Generate Full AI-Visibility Score &amp; Fixes
         </button>
       </form>
     </section>
@@ -436,73 +574,186 @@
       <div class="score-banner">
         <div class="score-circle">
           <span id="scoreValue" class="score-num">0</span>
-          <span style="font-size:0.78rem;font-weight:800;">OUT OF 100</span>
+          <span style="font-size:0.76rem;font-weight:800;">OUT OF 100</span>
         </div>
         <div style="flex:1;min-width:220px;">
-          <span id="scoreBadge" class="tag">Audit Complete</span>
+          <span class="tag">Coin Tech Audit Report</span>
           <h2 id="scoreHeadline" style="font-size:1.5rem;margin-bottom:4px;">Your AI Search Report</h2>
-          <p id="scoreSummary" style="color:var(--text-muted);font-size:0.96rem;"></p>
+          <p id="scoreSummary" style="color:var(--text-muted);font-size:0.95rem;"></p>
+        </div>
+        <div class="no-print">
+          <button type="button" id="pdfBtn" class="btn-3d btn-3d-soft" onclick="exportPdf()">🖨️ Export PDF Report</button>
         </div>
       </div>
 
-      <h3 style="margin-bottom:10px;">What Our Audit Found:</h3>
+      <h3 style="margin-bottom:10px;">Audit Findings:</h3>
       <div id="findingsList" class="finding-list"></div>
 
-      <!-- GENERATED HERO + 60 WORD SUMMARY -->
+      <!-- HERO + 60 WORD SUMMARY -->
       <div class="output-box">
         <div class="output-head">
           <h3>✍️ 3 Upgraded Hero Headlines + 60-Word AI Summary</h3>
-          <button class="btn-3d btn-3d-soft" style="padding:8px 14px;font-size:0.85rem;" onclick="copyText('copyOutputText', this)">Copy Copywriting Pack</button>
+          <button type="button" class="btn-3d btn-3d-soft no-print" style="padding:8px 14px;font-size:0.84rem;" onclick="copyText('copyOutputText', this)">Copy Pack</button>
         </div>
         <div id="heroIdeasBox"></div>
         <textarea id="copyOutputText" rows="5" readonly style="width:100%;padding:12px;border-radius:12px;border:1.5px solid #cbd5e1;font-family:inherit;font-size:0.92rem;background:#f8fafc;"></textarea>
       </div>
 
-      <!-- GENERATED JSON-LD -->
+      <!-- PRO: 5 BUYER-INTENT COMPARISON Q&As + META PACK -->
+      <div class="output-box">
+        <div class="output-head">
+          <h3>💬 Buyer-Intent Q&amp;As &amp; SEO Meta Pack <span id="proTagNote" style="font-size:0.82rem;color:#2563eb;">(2 Free • 3 Pro)</span></h3>
+          <button type="button" class="btn-3d btn-3d-soft no-print" style="padding:8px 14px;font-size:0.84rem;" onclick="copyPre('qaOutput', this)">Copy Q&amp;As</button>
+        </div>
+        <div id="qaFreeBox"></div>
+        <div id="qaProBox"></div>
+        <pre id="qaOutput" style="display:none;"></pre>
+      </div>
+
+      <!-- JSON-LD -->
       <div class="output-box">
         <div class="output-head">
           <h3>🧩 Ready-to-Paste JSON-LD Schema (Paste inside &lt;head&gt;)</h3>
-          <button class="btn-3d btn-3d-soft" style="padding:8px 14px;font-size:0.85rem;" onclick="copyPre('jsonldOutput', this)">Copy JSON-LD</button>
+          <button type="button" class="btn-3d btn-3d-soft no-print" style="padding:8px 14px;font-size:0.84rem;" onclick="copyPre('jsonldOutput', this)">Copy JSON-LD</button>
         </div>
         <pre id="jsonldOutput"></pre>
       </div>
 
-      <!-- GENERATED LLMS.TXT -->
+      <!-- LLMS.TXT -->
       <div class="output-box">
         <div class="output-head">
           <h3>📄 Generated <code>llms.txt</code> File</h3>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn-3d btn-3d-soft" style="padding:8px 14px;font-size:0.85rem;" onclick="copyPre('llmsOutput', this)">Copy Text</button>
-            <button class="btn-3d" style="padding:8px 14px;font-size:0.85rem;" onclick="downloadLlms()">Download llms.txt</button>
+          <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-3d btn-3d-soft" style="padding:8px 14px;font-size:0.84rem;" onclick="copyPre('llmsOutput', this)">Copy Text</button>
+            <button type="button" class="btn-3d" style="padding:8px 14px;font-size:0.84rem;" onclick="downloadLlms()">Download llms.txt</button>
           </div>
         </div>
         <pre id="llmsOutput"></pre>
       </div>
 
-      <!-- PRO UPSELL (BLUEPRINT C + UPCOMING $19/MO POLAR.SH) -->
-      <div class="pro-upsell">
-        <span class="tag">Want Us to Do the Full Deep Audit + Live ChatGPT/Perplexity Checks?</span>
-        <h3 style="font-size:1.5rem;margin-bottom:8px;">Unlock Full Human + AI Rescue or Pro Plan</h3>
-        <p style="color:var(--text-muted);max-width:640px;margin:0 auto 18px;">
-          Get live screenshots of how ChatGPT &amp; Perplexity rank you vs. competitors, 5 custom buyer-intent comparison Q&amp;As, and full copy installation support in 48 hours.
+      <!-- UPSELL CARD -->
+      <div class="pro-upsell no-print">
+        <span class="tag">Upgrade Your Visibility</span>
+        <h3 style="font-size:1.45rem;margin-bottom:8px;">Unlock Unlimited Pro Scans &amp; PDF Reports — or Let Us Do It For You</h3>
+        <p style="color:var(--text-muted);max-width:650px;margin:0 auto 18px;">
+          Get your Polar License Key (<strong>$19/month</strong>) to unlock full comparison Q&amp;As, Meta packs, and PDF exports—or book our 48-hour Done-For-You Rescue.
         </p>
         <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-          <a href="https://paystack.shop/pay/9610pxtis9" target="_blank" rel="noopener" class="btn-3d">
-            Book 48-Hour Full Rescue ($99)
+          <a href="https://buy.polar.sh/polar_cl_yfayn0XPCwgZ7ijsoF0cuStd9SihuPvBW3vN00XOejJ" target="_blank" rel="noopener" class="btn-3d">
+            Subscribe GEO Grader Pro ($19/mo)
+          </a>
+          <a href="https://paystack.shop/pay/9610pxtis9" target="_blank" rel="noopener" class="btn-3d btn-3d-soft">
+            Book 48h Full Rescue ($99)
           </a>
           <a href="https://paystack.shop/pay/svsxib7uwh" target="_blank" rel="noopener" class="btn-3d btn-3d-soft">
-            Order Launch Copy Pack ($49)
+            Launch Copy Pack ($49)
           </a>
         </div>
-        <p style="margin-top:12px;font-size:0.88rem;color:var(--text-muted);font-weight:700;">
-          Pro Automated Plan ($19/month via Polar.sh) launching soon — <a href="index.html" style="color:#2563eb;">Sign up on Home to join early access</a>.
-        </p>
       </div>
     </section>
 
   </main>
 
   <script>
+    const WORKER_URL = 'https://cointech-scanner.westkid4life001.workers.dev/';
+    const POLAR_ORG_ID = 'bad6a365-bc33-429f-ba14-541253a276bb';
+    let lastCrawlData = null;
+    let isProUnlocked = localStorage.getItem('cointech_pro_unlocked') === 'true';
+
+    // Check URL ?pro=active or saved Polar key
+    function initProState() {
+      if (isProUnlocked) {
+        document.getElementById('proInputWrap').style.display = 'none';
+        document.getElementById('proActiveBadge').style.display = 'inline-flex';
+      }
+    }
+
+    async function validatePolarKey() {
+      const key = document.getElementById('licenseKeyInput').value.trim();
+      if (!key) return alert('Please enter your CTPRO license key.');
+
+      try {
+        const res = await fetch('https://api.polar.sh/v1/customer-portal/license-keys/validate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ key, organization_id: POLAR_ORG_ID })
+        });
+        const data = await res.json();
+        if (res.ok && data.status === 'granted') {
+          isProUnlocked = true;
+          localStorage.setItem('cointech_pro_unlocked', 'true');
+          localStorage.setItem('cointech_pro_key', key);
+          initProState();
+          alert('✅ Pro License Key verified! All Pro features are now unlocked.');
+          if (document.getElementById('resultsArea').style.display === 'block') {
+            document.getElementById('graderForm').dispatchEvent(new Event('submit'));
+          }
+        } else {
+          alert('❌ License key not active or invalid. Please check your key from Polar.');
+        }
+      } catch (err) {
+        alert('Could not reach Polar validation right now: ' + err.message);
+      }
+    }
+
+    async function autoScanWebsite() {
+      const rawUrl = document.getElementById('autoUrlInput').value.trim();
+      if (!rawUrl) return alert('Please enter a website URL first.');
+
+      const statusEl = document.getElementById('scanStatus');
+      const gridEl = document.getElementById('crawlGrid');
+      const btn = document.getElementById('scanBtn');
+
+      btn.disabled = true;
+      btn.textContent = 'Scanning...';
+      statusEl.style.display = 'block';
+      statusEl.style.color = '#1d4ed8';
+      statusEl.textContent = '⏳ Fetching live HTML, JSON-LD schemas, and /llms.txt...';
+      gridEl.style.display = 'none';
+
+      try {
+        const cleanUrl = rawUrl.startsWith('http') ? rawUrl : 'https://' + rawUrl;
+        const res = await fetch(`${WORKER_URL}?url=${encodeURIComponent(cleanUrl)}`);
+        const data = await res.json();
+
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || 'Could not scan site');
+        }
+
+        lastCrawlData = data;
+        document.getElementById('sUrl').value = data.finalUrl || cleanUrl;
+        if (!document.getElementById('sName').value && data.title) {
+          document.getElementById('sName').value = data.title.split(/[|\-–—:]/)[0].trim().slice(0, 35);
+        }
+        if (data.h1) {
+          document.getElementById('sHeadline').value = data.h1;
+        }
+
+        document.getElementById('hasSchema').checked = data.jsonLdCount > 0;
+        document.getElementById('hasFaq').checked = data.questionHeadingsCount >= 3;
+        document.getElementById('hasLlms').checked = data.hasLlmsTxt;
+
+        statusEl.style.color = '#166534';
+        statusEl.textContent = '✅ Live scan complete! Fields below were auto-filled—add Target Buyer, Price & Outcome and click Generate.';
+
+        gridEl.style.display = 'grid';
+        gridEl.innerHTML = `
+          <div class="crawl-stat"><small>Page Title</small><strong>${escapeHtml(data.title || 'Missing!')}</strong></div>
+          <div class="crawl-stat"><small>Meta Description</small><strong>${data.metaDescription ? escapeHtml(data.metaDescription.slice(0, 85)) + '...' : '❌ Missing'}</strong></div>
+          <div class="crawl-stat"><small>Main H1 Found</small><strong>${escapeHtml(data.h1 || '❌ Missing H1')}</strong></div>
+          <div class="crawl-stat"><small>JSON-LD Schemas</small><strong>${data.jsonLdCount > 0 ? '✅ ' + escapeHtml(data.schemaTypes.join(', ') || data.jsonLdCount + ' found') : '❌ None found'}</strong></div>
+          <div class="crawl-stat"><small>/llms.txt File</small><strong>${data.hasLlmsTxt ? '✅ Present' : '⚠️ Missing'}</strong></div>
+          <div class="crawl-stat"><small>Q&amp;A Headings / Words</small><strong>${data.questionHeadingsCount} Q&amp;As • ~${data.wordCount} words</strong></div>
+        `;
+      } catch (err) {
+        statusEl.style.color = '#991b1b';
+        statusEl.textContent = `⚠️ Auto-scan note (${err.message}). No problem—you can still fill in the details below manually!`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔍 Auto-Scan Site';
+      }
+    }
+
     function runGrader(e) {
       e.preventDefault();
 
@@ -518,58 +769,65 @@
       const hasFaq = document.getElementById('hasFaq').checked;
       const hasLlms = document.getElementById('hasLlms').checked;
 
-      // Calculate Realistic Score (0 - 100)
-      let score = 25; // base site exists
+      let score = 20;
       const findings = [];
 
-      // Headline clarity check
-      const wordCount = headline.split(/\s+/).filter(Boolean).length;
-      if (wordCount >= 5 && wordCount <= 14) {
-        score += 18;
-        findings.push({ type: 'good', text: `✅ Headline length (${wordCount} words) is punchy and easy to scan.` });
+      if (lastCrawlData && lastCrawlData.metaDescription) {
+        score += 10;
+        findings.push({ type: 'good', text: `✅ Meta description detected (${lastCrawlData.metaDescription.length} chars).` });
+      } else if (lastCrawlData) {
+        findings.push({ type: 'bad', text: `❌ Missing <meta name="description"> tag — hurting click-throughs on Google & AI links.` });
       } else {
-        score += 7;
-        findings.push({ type: 'warn', text: `⚠️ Your headline is ${wordCount} words. Best SaaS hero headlines stay between 6–12 crisp, outcome-driven words.` });
+        score += 5;
       }
 
-      // Audience or Outcome in headline check
-      const lowerH = headline.toLowerCase();
-      const audFirstWord = audience.toLowerCase().split(/[\s,]+/)[0];
-      if (lowerH.includes(audFirstWord) || lowerH.includes('for ')) {
-        score += 12;
-        findings.push({ type: 'good', text: `✅ Your headline hints clearly at who the product is built for.` });
+      const wordCount = headline.split(/\s+/).filter(Boolean).length;
+      if (wordCount >= 5 && wordCount <= 14) {
+        score += 15;
+        findings.push({ type: 'good', text: `✅ Hero H1 length (${wordCount} words) is clean and scannable.` });
       } else {
-        findings.push({ type: 'warn', text: `⚠️ Your current headline ("${headline}") doesn't clearly name your target buyer (${audience}), which weakens 5-second clarity.` });
+        score += 6;
+        findings.push({ type: 'warn', text: `⚠️ Hero H1 is ${wordCount} words. Aim for 6–12 crisp, outcome-focused words.` });
+      }
+
+      const lowerH = headline.toLowerCase();
+      const audFirst = audience.toLowerCase().split(/[\s,]+/)[0];
+      if (lowerH.includes(audFirst) || lowerH.includes('for ')) {
+        score += 10;
+        findings.push({ type: 'good', text: `✅ Headline clearly signals who the product is built for.` });
+      } else {
+        findings.push({ type: 'warn', text: `⚠️ Current H1 ("${headline}") doesn't name your target buyer (${audience}) upfront.` });
       }
 
       if (hasSchema) {
         score += 20;
-        findings.push({ type: 'good', text: `✅ SoftwareApplication JSON-LD schema is marked present.` });
+        findings.push({ type: 'good', text: `✅ Structured JSON-LD schema detected.` });
       } else {
-        findings.push({ type: 'bad', text: `❌ Missing SoftwareApplication JSON-LD schema — AI crawlers cannot reliably read your pricing (${price}) and category.` });
+        findings.push({ type: 'bad', text: `❌ Missing SoftwareApplication JSON-LD schema — AI crawlers cannot reliably verify pricing (${price}) and category.` });
       }
 
       if (hasFaq) {
         score += 15;
-        findings.push({ type: 'good', text: `✅ Buyer-intent FAQ Q&As present — great for ChatGPT/Perplexity citations.` });
+        findings.push({ type: 'good', text: `✅ Question-formatted headings / FAQ structure detected.` });
       } else {
-        findings.push({ type: 'bad', text: `❌ Missing 5+ buyer-intent Q&A blocks — you are missing easy citations for "best ${name} vs ${comp}" searches.` });
+        findings.push({ type: 'bad', text: `❌ Weak Q&A structure — missing buyer-intent headings for "best ${name} vs ${comp}" AI queries.` });
       }
 
       if (hasLlms) {
         score += 10;
-        findings.push({ type: 'good', text: `✅ /llms.txt index is present for AI developer tools & assistants.` });
+        findings.push({ type: 'good', text: `✅ /llms.txt file is live at root domain.` });
       } else {
-        findings.push({ type: 'warn', text: `⚠️ Missing /llms.txt file — adding one takes 1 minute with the generator below.` });
+        findings.push({ type: 'warn', text: `⚠️ Missing /llms.txt file — downloadable below in 1 click.` });
       }
 
-      // Render Score
+      score = Math.min(100, score);
+
       document.getElementById('scoreValue').textContent = score;
       document.getElementById('scoreHeadline').textContent = `${name}: ${score}/100 AI-Visibility Score`;
       document.getElementById('scoreSummary').textContent =
         score >= 80
-          ? `Strong technical foundation! Fine-tuning comparison copy vs. ${comp} will boost conversions further.`
-          : `Big opportunity! Fixing the red/amber items below can immediately make ${name} clearer to buyers and AI answer engines.`;
+          ? `Strong technical base! Sharpening your comparison Q&As vs. ${comp} will maximize AI citations.`
+          : `Big growth opportunity! Applying the copy, JSON-LD, and Q&A fixes below will make ${name} clear to humans and AI search engines.`;
 
       const findingsBox = document.getElementById('findingsList');
       findingsBox.innerHTML = '';
@@ -580,12 +838,10 @@
         findingsBox.appendChild(div);
       });
 
-      // Generate 3 Upgraded Heroes + 60-word Summary
       const hero1 = `${capitalize(outcome)} for ${audience} — Without the Bloat of ${comp}`;
-      const hero2 = `The ${price} Way for ${audience} to ${outcome}`;
+      const hero2 = `The ${price} Platform for ${audience} to ${outcome}`;
       const hero3 = `${name}: Built for ${audience} Ready to ${outcome} Faster`;
-
-      const aiSummary = `${name} (${url}) is a focused SaaS platform built for ${audience}. Starting at ${price}, it helps teams ${outcome} without the complexity or high pricing of ${comp}.`;
+      const aiSummary = `${name} (${url}) is a focused SaaS platform built for ${audience}. Starting at ${price}, it helps teams ${outcome} without the complexity or high cost of ${comp}.`;
 
       document.getElementById('heroIdeasBox').innerHTML = `
         <div class="hero-idea">1. ${escapeHtml(hero1)}</div>
@@ -593,9 +849,42 @@
         <div class="hero-idea">3. ${escapeHtml(hero3)}</div>
       `;
       document.getElementById('copyOutputText').value =
-        `AI-QUOTABLE 60-WORD SUMMARY:\n${aiSummary}\n\nHERO OPTIONS:\n1) ${hero1}\n2) ${hero2}\n3) ${hero3}`;
+        `AI-QUOTABLE 60-WORD SUMMARY:\n${aiSummary}\n\nHERO HEADLINES:\n1) ${hero1}\n2) ${hero2}\n3) ${hero3}`;
 
-      // Generate Valid JSON-LD
+      // 5 Buyer-Intent Q&As + Meta Pack (2 Free, 3+Meta Pro)
+      const qas = [
+        { q: `What does ${name} do?`, a: aiSummary },
+        { q: `How much does ${name} cost compared to ${comp}?`, a: `${name} starts at ${price}, offering ${audience} a simpler, faster alternative to ${comp}.` },
+        { q: `Who is ${name} best suited for?`, a: `${name} is specifically built for ${audience} who want to ${outcome} without steep enterprise setup.` },
+        { q: `Why switch from ${comp} to ${name}?`, a: `Unlike ${comp}, ${name} focuses directly on helping ${audience} ${outcome} with transparent ${price} pricing.` },
+        { q: `How quickly can a team get started with ${name}?`, a: `Teams can start directly on ${url} in minutes with clear onboarding tailored for ${audience}.` }
+      ];
+
+      const metaTitle = `${name} — ${capitalize(outcome)} for ${audience}`;
+      const metaDesc = `${name} helps ${audience} ${outcome}. Transparent pricing starting at ${price}—a simpler alternative to ${comp}.`;
+
+      document.getElementById('qaFreeBox').innerHTML = qas.slice(0, 2).map(item =>
+        `<div class="hero-idea"><strong>Q: ${escapeHtml(item.q)}</strong><br><span style="color:var(--text-muted);font-weight:600;">A: ${escapeHtml(item.a)}</span></div>`
+      ).join('');
+
+      const proHtml = qas.slice(2).map(item =>
+        `<div class="hero-idea"><strong>Q: ${escapeHtml(item.q)}</strong><br><span style="color:var(--text-muted);font-weight:600;">A: ${escapeHtml(item.a)}</span></div>`
+      ).join('') + `
+        <div class="hero-idea" style="background:#eff6ff;border-color:#93c5fd;">
+          <strong>Recommended SEO &lt;title&gt;:</strong> ${escapeHtml(metaTitle)}<br>
+          <strong>Recommended &lt;meta description&gt;:</strong> ${escapeHtml(metaDesc)}
+        </div>`;
+
+      const proBox = document.getElementById('qaProBox');
+      proBox.innerHTML = proHtml;
+      proBox.className = isProUnlocked ? '' : 'locked-blur';
+      document.getElementById('proTagNote').textContent = isProUnlocked ? '(✅ All Pro Q&As Unlocked)' : '(2 Free • 3 Locked for Pro)';
+
+      const visibleQas = isProUnlocked ? qas : qas.slice(0, 2);
+      document.getElementById('qaOutput').textContent =
+        visibleQas.map(x => `Q: ${x.q}\nA: ${x.a}`).join('\n\n') +
+        (isProUnlocked ? `\n\nMETA TITLE: ${metaTitle}\nMETA DESCRIPTION: ${metaDesc}` : '');
+
       const numericPrice = (price.match(/[\d.]+/) || ['19'])[0];
       const schemaObj = {
         "@context": "https://schema.org",
@@ -605,34 +894,17 @@
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web",
         "description": aiSummary,
-        "offers": {
-          "@type": "Offer",
-          "price": numericPrice,
-          "priceCurrency": "USD"
-        }
+        "offers": { "@type": "Offer", "price": numericPrice, "priceCurrency": "USD" }
       };
 
       const faqObj = {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": `What does ${name} do?`,
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": aiSummary
-            }
-          },
-          {
-            "@type": "Question",
-            "name": `How much does ${name} cost compared to ${comp}?`,
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": `${name} starts at ${price}, giving ${audience} a simpler alternative to ${comp}.`
-            }
-          }
-        ]
+        "mainEntity": visibleQas.map(x => ({
+          "@type": "Question",
+          "name": x.q,
+          "acceptedAnswer": { "@type": "Answer", "text": x.a }
+        }))
       };
 
       const openTag = '<script type="application/ld+json">\n';
@@ -640,8 +912,7 @@
       document.getElementById('jsonldOutput').textContent =
         openTag + JSON.stringify([schemaObj, faqObj], null, 2) + closeTag;
 
-      // Generate llms.txt
-      const llmsContent =
+      document.getElementById('llmsOutput').textContent =
 `# ${name}
 
 > ${aiSummary}
@@ -654,20 +925,22 @@
 - Alternative to: ${comp}
 
 ## Common Questions
-- Who is ${name} for? ${audience}.
-- What problem does ${name} solve? Helps users ${outcome}.`;
+${visibleQas.map(x => `- ${x.q} ${x.a}`).join('\n')}`;
 
-      document.getElementById('llmsOutput').textContent = llmsContent;
-
-      // Show & Scroll to Results
       const resultsEl = document.getElementById('resultsArea');
       resultsEl.style.display = 'block';
       resultsEl.scrollIntoView({ behavior: 'smooth' });
     }
 
-    function capitalize(str) {
-      return str ? str.charAt(0).toUpperCase() + str.slice(1) : '';
+    function exportPdf() {
+      if (!isProUnlocked) {
+        alert('🔒 Branded PDF Report Export is a Pro feature ($19/mo on Polar). Subscribe or enter your CTPRO key at the top to unlock!');
+        return;
+      }
+      window.print();
     }
+
+    function capitalize(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
 
     function escapeHtml(text) {
       const div = document.createElement('div');
@@ -676,29 +949,28 @@
     }
 
     function copyPre(id, btn) {
-      const text = document.getElementById(id).textContent;
-      navigator.clipboard.writeText(text);
+      navigator.clipboard.writeText(document.getElementById(id).textContent);
       const old = btn.textContent;
       btn.textContent = 'Copied!';
       setTimeout(() => btn.textContent = old, 1500);
     }
 
     function copyText(id, btn) {
-      const text = document.getElementById(id).value;
-      navigator.clipboard.writeText(text);
+      navigator.clipboard.writeText(document.getElementById(id).value);
       const old = btn.textContent;
       btn.textContent = 'Copied!';
       setTimeout(() => btn.textContent = old, 1500);
     }
 
     function downloadLlms() {
-      const content = document.getElementById('llmsOutput').textContent;
-      const blob = new Blob([content], { type: 'text/plain' });
+      const blob = new Blob([document.getElementById('llmsOutput').textContent], { type: 'text/plain' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = 'llms.txt';
       a.click();
     }
+
+    initProState();
   </script>
 </body>
 </html>
