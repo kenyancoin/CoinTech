@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coin Tech GEO Grader — Free AI Search &amp; Schema Generator</title>
+  <meta name="description" content="Grade your SaaS homepage for AI search visibility (ChatGPT & Perplexity) and instantly generate JSON-LD schema and llms.txt." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --blue-main: #2563eb;
+      --blue-light: #38bdf8;
+      --blue-dark: #1d4ed8;
+      --blue-shadow: #1e40af;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-dark);
+      background: #ffffff;
+      line-height: 1.6;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+    }
+
+    /* Blurred background matching main Coin Tech site */
+    .blurred-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.32), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(37, 99, 235, 0.24), transparent 42%),
+        radial-gradient(circle at 70% 80%, rgba(14, 165, 233, 0.24), transparent 42%),
+        #f8fbff;
+      filter: blur(28px);
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .white-veil {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: rgba(255, 255, 255, 0.72);
+      pointer-events: none;
+    }
+
+    /* 3D Glide Bluish Buttons */
+    .btn-3d {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: #ffffff;
+      background: linear-gradient(135deg, #38bdf8 0%, #2563eb 55%, #1d4ed8 100%);
+      border: none;
+      border-radius: 15px;
+      padding: 12px 22px;
+      cursor: pointer;
+      text-decoration: none;
+      overflow: hidden;
+      box-shadow: 0 6px 0 var(--blue-shadow), 0 12px 24px rgba(37, 99, 235, 0.25);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+    }
+
+    .btn-3d::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.45) 50%, transparent 100%);
+      transition: left 0.55s ease;
+    }
+
+    .btn-3d:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 10px 0 var(--blue-shadow), 0 18px 30px rgba(37, 99, 235, 0.34);
+    }
+
+    .btn-3d:hover::before { left: 145%; }
+
+    .btn-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--blue-shadow);
+    }
+
+    .btn-3d-soft {
+      background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
+      color: var(--blue-dark);
+      box-shadow: 0 5px 0 #93c5fd, 0 10px 20px rgba(37, 99, 235, 0.14);
+    }
+
+    .btn-3d-soft:active { box-shadow: 0 2px 0 #93c5fd; }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(37, 99, 235, 0.14);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 0 var(--blue-shadow);
+      font-size: 1.05rem;
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid rgba(37, 99, 235, 0.15);
+      border-radius: 26px;
+      padding: 30px;
+      margin: 28px 0;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.06);
+    }
+
+    .tag {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--blue-main);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+      margin-bottom: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.96rem;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue-main);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .checks-box {
+      background: #f8fbff;
+      border: 1.5px solid #dbeafe;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .check-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--blue-main);
+    }
+
+    /* RESULTS SECTION */
+    #resultsArea {
+      display: none;
+    }
+
+    .score-banner {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fbff 100%);
+      border: 2px solid #bfdbfe;
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .score-circle {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
+      flex-shrink: 0;
+    }
+
+    .score-num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.3rem;
+      line-height: 1;
+    }
+
+    .finding-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .finding-item {
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .finding-bad { background: #fef2f2; color: #991b1b; border-left: 5px solid #ef4444; }
+    .finding-warn { background: #fffbeb; color: #92400e; border-left: 5px solid #f59e0b; }
+    .finding-good { background: #f0fdf4; color: #166534; border-left: 5px solid #22c55e; }
+
+    .output-box {
+      background: #ffffff;
+      border: 1.5px solid #dbeafe;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .output-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 14px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .hero-idea {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .pro-upsell {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border: 2px solid #60a5fa;
+      border-radius: 22px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .panel { padding: 22px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="blurred-bg" aria-hidden="true"></div>
+  <div class="white-veil" aria-hidden="true"></div>
+
+  <header>
+    <div class="container nav-bar">
+      <a href="index.html" class="logo brand-font">
+        <span class="logo-badge">CT</span>
+        <span>Coin Tech <span style="color:#2563eb;">GEO Grader</span></span>
+      </a>
+      <a href="index.html" class="btn-3d btn-3d-soft" style="padding:9px 16px;font-size:0.9rem;">← Back to Home</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- INPUT PANEL -->
+    <section class="panel">
+      <span class="tag">Micro-SaaS Beta v1.0</span>
+      <h1 style="font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:8px;">Grade Your SaaS for ChatGPT, Perplexity &amp; Conversions</h1>
+      <p style="color:var(--text-muted);margin-bottom:22px;">
+        Enter your startup details below. Our tool scores your AI-Search readiness (0–100) and automatically builds your upgraded Hero copy, 60-word AI summary, <code>JSON-LD</code> schema, and <code>llms.txt</code> file.
+      </p>
+
+      <form id="graderForm" onsubmit="runGrader(event)">
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="sName">Startup Name</label>
+            <input id="sName" type="text" placeholder="e.g. Mira, Dockito, Zeniscan" required />
+          </div>
+          <div class="form-group">
+            <label for="sUrl">Website URL</label>
+            <input id="sUrl" type="url" placeholder="https://yourstartup.com" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="sAudience">Who is it for? (Target Buyer)</label>
+            <input id="sAudience" type="text" placeholder="e.g. SaaS founders, remote devs, Shopify stores" required />
+          </div>
+          <div class="form-group">
+            <label for="sPrice">Starting Price</label>
+            <input id="sPrice" type="text" placeholder="e.g. $19/month or $49 one-time" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="sOutcome">Main Result / Benefit You Deliver</label>
+            <input id="sOutcome" type="text" placeholder="e.g. automate failed-payment emails from Stripe" required />
+          </div>
+          <div class="form-group">
+            <label for="sCompetitor">Biggest Competitor (Optional)</label>
+            <input id="sCompetitor" type="text" placeholder="e.g. Cursor, Mailchimp, Notion" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="sHeadline">Your Current Homepage Hero Headline (H1)</label>
+          <input id="sHeadline" type="text" placeholder="Paste the exact big headline on your homepage right now" required />
+        </div>
+
+        <div class="checks-box">
+          <strong style="font-size:0.95rem;">Quick Technical Check (check what your site already has):</strong>
+          <label class="check-row">
+            <input type="checkbox" id="hasSchema" />
+            My site already has <code>SoftwareApplication</code> JSON-LD schema
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="hasFaq" />
+            My homepage has at least 5 clear Question &amp; Answer (FAQ) blocks
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="hasLlms" />
+            My site already has an <code>/llms.txt</code> file at the root domain
+          </label>
+        </div>
+
+        <button type="submit" class="btn-3d" style="width:100%;font-size:1.08rem;padding:15px;">
+          ⚡ Run AI-Visibility Grade &amp; Generate Fixes
+        </button>
+      </form>
+    </section>
+
+    <!-- RESULTS PANEL -->
+    <section id="resultsArea" class="panel">
+      <div class="score-banner">
+        <div class="score-circle">
+          <span id="scoreValue" class="score-num">0</span>
+          <span style="font-size:0.78rem;font-weight:800;">OUT OF 100</span>
+        </div>
+        <div style="flex:1;min-width:220px;">
+          <span id="scoreBadge" class="tag">Audit Complete</span>
+          <h2 id="scoreHeadline" style="font-size:1.5rem;margin-bottom:4px;">Your AI Search Report</h2>
+          <p id="scoreSummary" style="color:var(--text-muted);font-size:0.96rem;"></p>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom:10px;">What Our Audit Found:</h3>
+      <div id="findingsList" class="finding-list"></div>
+
+      <!-- GENERATED HERO + 60 WORD SUMMARY -->
+      <div class="output-box">
+        <div class="output-head">
+          <h3>✍️ 3 Upgraded Hero Headlines + 60-Word AI Summary</h3>
+          <button class="btn-3d btn-3d-soft" style="padding:8px 14px;font-size:0.85rem;" onclick="copyText('copyOutputText', this)">Copy Copywriting Pack</button>
+        </div>
+        <div id="heroIdeasBox"></div>
+        <textarea id="copyOutputText" rows="5" readonly style="width:100%;padding:12px;border-radius:12px;border:1.5px solid #cbd5e1;font-family:inherit;font-size:0.92rem;background:#f8fafc;"></textarea>
+      </div>
+
+      <!-- GENERATED JSON-LD -->
+      <div class="output-box">
+        <div class="output-head">
+          <h3>🧩 Ready-to-Paste JSON-LD Schema (Paste inside &lt;head&gt;)</h3>
+          <button class="btn-3d btn-3d-soft" style="padding:8px 14px;font-size:0.85rem;" onclick="copyPre('jsonldOutput', this)">Copy JSON-LD</button>
+        </div>
+        <pre id="jsonldOutput"></pre>
+      </div>
+
+      <!-- GENERATED LLMS.TXT -->
+      <div class="output-box">
+        <div class="output-head">
+          <h3>📄 Generated <code>llms.txt</code> File</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-3d btn-3d-soft" style="padding:8px 14px;font-size:0.85rem;" onclick="copyPre('llmsOutput', this)">Copy Text</button>
+            <button class="btn-3d" style="padding:8px 14px;font-size:0.85rem;" onclick="downloadLlms()">Download llms.txt</button>
+          </div>
+        </div>
+        <pre id="llmsOutput"></pre>
+      </div>
+
+      <!-- PRO UPSELL (BLUEPRINT C + UPCOMING $19/MO POLAR.SH) -->
+      <div class="pro-upsell">
+        <span class="tag">Want Us to Do the Full Deep Audit + Live ChatGPT/Perplexity Checks?</span>
+        <h3 style="font-size:1.5rem;margin-bottom:8px;">Unlock Full Human + AI Rescue or Pro Plan</h3>
+        <p style="color:var(--text-muted);max-width:640px;margin:0 auto 18px;">
+          Get live screenshots of how ChatGPT &amp; Perplexity rank you vs. competitors, 5 custom buyer-intent comparison Q&amp;As, and full copy installation support in 48 hours.
+        </p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <a href="https://paystack.shop/pay/9610pxtis9" target="_blank" rel="noopener" class="btn-3d">
+            Book 48-Hour Full Rescue ($99)
+          </a>
+          <a href="https://paystack.shop/pay/svsxib7uwh" target="_blank" rel="noopener" class="btn-3d btn-3d-soft">
+            Order Launch Copy Pack ($49)
+          </a>
+        </div>
+        <p style="margin-top:12px;font-size:0.88rem;color:var(--text-muted);font-weight:700;">
+          Pro Automated Plan ($19/month via Polar.sh) launching soon — <a href="index.html" style="color:#2563eb;">Sign up on Home to join early access</a>.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function runGrader(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('sName').value.trim();
+      const url = document.getElementById('sUrl').value.trim();
+      const audience = document.getElementById('sAudience').value.trim();
+      const price = document.getElementById('sPrice').value.trim();
+      const outcome = document.getElementById('sOutcome').value.trim();
+      const comp = document.getElementById('sCompetitor').value.trim() || 'legacy tools';
+      const headline = document.getElementById('sHeadline').value.trim();
+
+      const hasSchema = document.getElementById('hasSchema').checked;
+      const hasFaq = document.getElementById('hasFaq').checked;
+      const hasLlms = document.getElementById('hasLlms').checked;
+
+      // Calculate Realistic Score (0 - 100)
+      let score = 25; // base site exists
+      const findings = [];
+
+      // Headline clarity check
+      const wordCount = headline.split(/\s+/).filter(Boolean).length;
+      if (wordCount >= 5 && wordCount <= 14) {
+        score += 18;
+        findings.push({ type: 'good', text: `✅ Headline length (${wordCount} words) is punchy and easy to scan.` });
+      } else {
+        score += 7;
+        findings.push({ type: 'warn', text: `⚠️ Your headline is ${wordCount} words. Best SaaS hero headlines stay between 6–12 crisp, outcome-driven words.` });
+      }
+
+      // Audience or Outcome in headline check
+      const lowerH = headline.toLowerCase();
+      const audFirstWord = audience.toLowerCase().split(/[\s,]+/)[0];
+      if (lowerH.includes(audFirstWord) || lowerH.includes('for ')) {
+        score += 12;
+        findings.push({ type: 'good', text: `✅ Your headline hints clearly at who the product is built for.` });
+      } else {
+        findings.push({ type: 'warn', text: `⚠️ Your current headline ("${headline}") doesn't clearly name your target buyer (${audience}), which weakens 5-second clarity.` });
+      }
+
+      if (hasSchema) {
+        score += 20;
+        findings.push({ type: 'good', text: `✅ SoftwareApplication JSON-LD schema is marked present.` });
+      } else {
+        findings.push({ type: 'bad', text: `❌ Missing SoftwareApplication JSON-LD schema — AI crawlers cannot reliably read your pricing (${price}) and category.` });
+      }
+
+      if (hasFaq) {
+        score += 15;
+        findings.push({ type: 'good', text: `✅ Buyer-intent FAQ Q&As present — great for ChatGPT/Perplexity citations.` });
+      } else {
+        findings.push({ type: 'bad', text: `❌ Missing 5+ buyer-intent Q&A blocks — you are missing easy citations for "best ${name} vs ${comp}" searches.` });
+      }
+
+      if (hasLlms) {
+        score += 10;
+        findings.push({ type: 'good', text: `✅ /llms.txt index is present for AI developer tools & assistants.` });
+      } else {
+        findings.push({ type: 'warn', text: `⚠️ Missing /llms.txt file — adding one takes 1 minute with the generator below.` });
+      }
+
+      // Render Score
+      document.getElementById('scoreValue').textContent = score;
+      document.getElementById('scoreHeadline').textContent = `${name}: ${score}/100 AI-Visibility Score`;
+      document.getElementById('scoreSummary').textContent =
+        score >= 80
+          ? `Strong technical foundation! Fine-tuning comparison copy vs. ${comp} will boost conversions further.`
+          : `Big opportunity! Fixing the red/amber items below can immediately make ${name} clearer to buyers and AI answer engines.`;
+
+      const findingsBox = document.getElementById('findingsList');
+      findingsBox.innerHTML = '';
+      findings.forEach(f => {
+        const div = document.createElement('div');
+        div.className = `finding-item finding-${f.type}`;
+        div.textContent = f.text;
+        findingsBox.appendChild(div);
+      });
+
+      // Generate 3 Upgraded Heroes + 60-word Summary
+      const hero1 = `${capitalize(outcome)} for ${audience} — Without the Bloat of ${comp}`;
+      const hero2 = `The ${price} Way for ${audience} to ${outcome}`;
+      const hero3 = `${name}: Built for ${audience} Ready to ${outcome} Faster`;
+
+      const aiSummary = `${name} (${url}) is a focused SaaS platform built for ${audience}. Starting at ${price}, it helps teams ${outcome} without the complexity or high pricing of ${comp}.`;
+
+      document.getElementById('heroIdeasBox').innerHTML = `
+        <div class="hero-idea">1. ${escapeHtml(hero1)}</div>
+        <div class="hero-idea">2. ${escapeHtml(hero2)}</div>
+        <div class="hero-idea">3. ${escapeHtml(hero3)}</div>
+      `;
+      document.getElementById('copyOutputText').value =
+        `AI-QUOTABLE 60-WORD SUMMARY:\n${aiSummary}\n\nHERO OPTIONS:\n1) ${hero1}\n2) ${hero2}\n3) ${hero3}`;
+
+      // Generate Valid JSON-LD
+      const numericPrice = (price.match(/[\d.]+/) || ['19'])[0];
+      const schemaObj = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": name,
+        "url": url,
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": aiSummary,
+        "offers": {
+          "@type": "Offer",
+          "price": numericPrice,
+          "priceCurrency": "USD"
+        }
+      };
+
+      const faqObj = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": `What does ${name} do?`,
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": aiSummary
+            }
+          },
+          {
+            "@type": "Question",
+            "name": `How much does ${name} cost compared to ${comp}?`,
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": `${name} starts at ${price}, giving ${audience} a simpler alternative to ${comp}.`
+            }
+          }
+        ]
+      };
+
+      const openTag = '<script type="application/ld+json">\n';
+      const closeTag = '\n<' + '/script>';
+      document.getElementById('jsonldOutput').textContent =
+        openTag + JSON.stringify([schemaObj, faqObj], null, 2) + closeTag;
+
+      // Generate llms.txt
+      const llmsContent =
+`# ${name}
+
+> ${aiSummary}
+
+## Key Details
+- Website: ${url}
+- Built for: ${audience}
+- Starting Price: ${price}
+- Core Benefit: ${outcome}
+- Alternative to: ${comp}
+
+## Common Questions
+- Who is ${name} for? ${audience}.
+- What problem does ${name} solve? Helps users ${outcome}.`;
+
+      document.getElementById('llmsOutput').textContent = llmsContent;
+
+      // Show & Scroll to Results
+      const resultsEl = document.getElementById('resultsArea');
+      resultsEl.style.display = 'block';
+      resultsEl.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function capitalize(str) {
+      return str ? str.charAt(0).toUpperCase() + str.slice(1) : '';
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function copyPre(id, btn) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text);
+      const old = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = old, 1500);
+    }
+
+    function copyText(id, btn) {
+      const text = document.getElementById(id).value;
+      navigator.clipboard.writeText(text);
+      const old = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = old, 1500);
+    }
+
+    function downloadLlms() {
+      const content = document.getElementById('llmsOutput').textContent;
+      const blob = new Blob([content], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'llms.txt';
+      a.click();
+    }
+  </script>
+</body>
+</html>
